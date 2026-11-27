@@ -1,11 +1,12 @@
+
 (() => {
 "use strict";
 
 /* ---------- Login check (same users as script.js and Handover.js) ---------- */
 const USERS = [
-  { id: "Ashok.V", pass: "Acg#1234",  name: "Ashok Vishwakarma" },
-  { id: "Izhar.Momin",        pass: "Acg#1234",  name: "Izhar Momin" },
-  { id: "Tech.F0rce",          pass: "Acg#1234", name: "Guest User" }
+  { id: "Ashok.V", pass: "Acg#1234", name: "Ashok Vishwakarma" },
+  { id: "Izhar.Momin", pass: "Acg#1234", name: "Izhar Momin" },
+  { id: "Tech.F0rce", pass: "Acg#1234", name: "Guest User" }
 ];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -37,23 +38,23 @@ const LISTS = {
   dept: ["Admin", "Sales", "CEO Office", "Assembly", "Technology Office", "SME", "SCM", "Finance", "Service", "Marketing", "Electronic", "Purchase"],
   company: ["ACG Inspection"],
   loc: [],
-  mk: ["Dell", "HP"],                                                   // 2.1 Make (AO for more)
-  model: ["Latitude 3420", "EliteBook 640", "Z4 G5", "Latitude 3450", "IPAD PRO13", "ProBook 4g1iR", "ProBook 4g1iR -32GB", "Probook 5g1ir", "Pro 14", "ProBook 4"],   // same as Handover
+  mk: ["Dell", "HP"],
+  model: ["Latitude 3420", "EliteBook 640", "Z4 G5", "Latitude 3450", "IPAD PRO13", "ProBook 4g1iR", "ProBook 4g1iR -32GB", "Probook 5g1ir", "Pro 14", "ProBook 4"],
   proc: ["Core i5 10th Gen", "Core i5 11th Gen", "Core i5 12th Gen", "Core i5 13th Gen", "Core Ultra"],
   ram: ["8 GB", "16 GB", "32 GB", "64GB"],
   stor: ["256 GB SSD", "512 GB SSD", "1 TB SSD", "256 GB SSD + 1 TB HDD", "512 GB SSD + 1 TB HDD"],
   os: ["WIN 11 24H2"],
   dom: ["Acgiworld.com", "Workgroup"],
-  acc: ["Bag", "Charger", "Mouse", "Keyboard"],                         // 2.9 (select many)
+  acc: ["Bag", "Charger", "Mouse", "Keyboard"],
   em: ["Outlook E3"],
   off: ["O365 Office", "Open Office", "Libre Office"],
   od: ["Yes", "Mapped In D"],
   tm: ["Yes", "Both In Mobile and System"],
-  yao: ["Yes"],                        // Yes + AO
-  yna: ["Yes", "Not requested"],       // YNA = Yes, Not requested, AO
-  yno: ["Yes", "No"],                  // Yes, No, AO
-  ymid: ["Yes Mapped In D", "Yes Mapped In C", "No"],                   // 3.3 One Drive
-  tvopt: ["Host", "license", "No"]                                      // 3.17 Teamviewer
+  yao: ["Yes"],
+  yna: ["Yes", "Not requested"],
+  yno: ["Yes", "No"],
+  ymid: ["Yes Mapped In D", "Yes Mapped In C", "No"],
+  tvopt: ["Host", "license", "No"]
 };
 let extra = {};
 try { extra = JSON.parse(localStorage.getItem("acgLists") || "{}"); } catch (e) {}
@@ -66,7 +67,7 @@ const isEmp = v => v.etype === "Employee";
 const row = (no, key, l, k, L, rq = "", both = false) => {
   const col = (c, nm) => {
     const show = c === "o" || both ? hasOld : undefined, req = rq.includes(c);
-    if (k === "mandm") return [{ id: `${key}_${c}`, no, k: "pair", show },            // 2.1: Make and Model dropdowns joined into one value
+    if (k === "mandm") return [{ id: `${key}_${c}`, no, k: "pair", show },
       { id: `${key}_${c}_a`, no, l: `${l} (${nm}): Make`, k: "dd", L: "mk", req, show },
       { id: `${key}_${c}_b`, no, l: `${l} (${nm}): Model`, k: "dd", L: "model", req, show }];
     return [{ id: `${key}_${c}`, no, l: `${l} (${nm})`, k, L, req, show }];
@@ -132,7 +133,7 @@ const S = [
     row("4.4", "b4", "Standard Email Signature", "dd", "yno", "", true), row("4.5", "b5", "Printers/Scanner Details & Configuration", "dd", "yno", "", true),
     row("4.6", "b6", "SAP Login (SAPLOGIN.ini)", "dd", "yno", "", true), row("4.7", "b7", "File server Mapping Details", "dd", "yno", "", true)
   ]},
-  { t: "Engineer Details", ic: "pen", f: [       // the User Sign Off part of the form is printed blank, the user fills it by hand
+  { t: "Engineer Details", ic: "pen", f: [
     { id: "eng", no: "5.1", l: "Engineer Name & Sign", k: "text", req: 1 },
     { id: "callid", no: "5.2", l: "IT Helpdesk Call ID", k: "text" }
   ]}
@@ -197,12 +198,12 @@ function put(id, val) {
   else if (f.k === "chips") chips(id);
   else $("#" + id).value = val || "";
 }
-function chips(id) {                          // tap to select many; selected values are printed separated by commas
+function chips(id) {
   const sel = V[id] || [], all = [...list(F[id].L), ...sel.filter(v => !list(F[id].L).includes(v))];
   $(`.chips[data-id="${id}"]`).innerHTML = all.map(v => `<button type="button" class="chip${sel.includes(v) ? " on" : ""}" data-val="${esc(v)}">${esc(v)}</button>`).join("")
     + '<button type="button" class="chip add" data-add="1"><i class="bi bi-plus-lg"></i> AO</button>';
 }
-function auto(id, val) {                     // fills a field and highlights it; never overrides what you typed
+function auto(id, val) {
   if (touched.has(id)) return;
   put(id, val); el(id).classList.toggle("auto", Array.isArray(val) ? val.length > 0 : !!val);
 }
@@ -384,7 +385,7 @@ async function finish() {
   for (let i = 0; i < 5; i++) { const m = check(i); if (m.length) { done[i] = false; go(i, -1); return warn(m); } }
   fin = true; paint();
   await ask({ type: "ok", ic: "check-circle-fill", t: "Check List completed", hideCancel: 1, ok: "Continue",
-    p: "All steps are filled. Choose where to save the PDF, then create it." });
+    p: "All steps are filled. Click the button below to generate and download your PDF." });
   $$(".panel").forEach(p => p.classList.remove("on")); $("#done").classList.add("on");
   $("#doneTxt").textContent = `${V.uname} | ${V.atype} | ${V.purpose}`;
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -409,50 +410,135 @@ async function clearAll() {
 $("#editBtn").onclick = () => { fin = false; go(4, -1); };
 $("#newBtn").onclick = clearAll;
 
-/* ---------- Save the PDF through the Python app (app.py) ---------- */
+/* ---------- Generate and download PDF through Flask ---------- */
 const API = location.port === "5000" ? "" : "http://localhost:5000";
 const x = (v, y = "-") => Array.isArray(v) ? (v.join(", ") || y) : ((v && String(v).trim()) || y);
+
 const payload = () => {
   const old = hasOld(V), two = k => [old ? x(V[k + "_o"]) : "-", x(V[k + "_n"])];
-  const mm = c => x([V[`mm_${c}_a`], V[`mm_${c}_b`]].filter(Boolean).join(" "));      // Make + Model in one cell
-  const c = { u_name: x(V.uname), u_code: isEmp(V) ? x(V.code) : x(V.etype), u_ad: x(V.ad), u_email: x(V.email), u_dept: x(V.dept),
-    u_desig: x(V.desig) + (V.grade && V.grade.trim() ? ", " + V.grade.trim() : ""), u_pay: x(V.payroll), u_loc: x(V.loc) };
-  c.a_mm = [old ? mm("o") : "-", mm("n")];
-  [["a_sn", "sn"], ["a_proc", "proc"], ["a_ram", "ram"], ["a_hdd", "stor"], ["a_os", "os"], ["a_host", "host"],
-   ["a_dom", "dom"], ["a_acc", "acc"]].forEach(([p, k]) => c[p] = two(k));
-  for (let i = 1; i <= 27; i++) c["s" + i] = two("s" + i);
-  const lm = two("lm");                                    // LogMeIn is printed in the Teamviewer cells
-  c.s17 = c.s17.map((t, j) => lm[j] === "-" ? t : (t === "-" ? `LogMeIn: ${lm[j]}` : `${t} / LogMeIn: ${lm[j]}`));
-  for (let i = 1; i <= 7; i++) c["b" + i] = old ? [x(V["b" + i + "_o"]), x(V["b" + i + "_n"])] : ["-", "New Asset"];
-  return { date: dmy(V.date), atype: V.atype, purpose: V.purpose, dur: V.dur ? "Till " + dmy(V.dur) : "", cells: c,
-    engineer: x(V.eng), callid: x(V.callid), name: x(V.uname) };       // User Sign Off is left blank on the PDF
-};
-fetch(API + "/api/config").then(r => r.json()).then(c => { $("#savePath").value = c.saveDir; }).catch(() => {});
-const serverHelp = "Make sure the Python app is running (<b>python app.py</b> or start.bat), then try again.";
+  const mm = c => x([V[`mm_${c}_a`], V[`mm_${c}_b`]].filter(Boolean).join(" "));
+  const c = {
+    u_name: x(V.uname), u_code: isEmp(V) ? x(V.code) : x(V.etype),
+    u_ad: x(V.ad), u_email: x(V.email), u_dept: x(V.dept),
+    u_desig: x(V.desig) + (V.grade && V.grade.trim() ? ", " + V.grade.trim() : ""),
+    u_pay: x(V.payroll), u_loc: x(V.loc)
+  };
 
-$("#pickBtn").onclick = async () => {
+  c.a_mm = [old ? mm("o") : "-", mm("n")];
+
+  [["a_sn", "sn"], ["a_proc", "proc"], ["a_ram", "ram"], ["a_hdd", "stor"],
+   ["a_os", "os"], ["a_host", "host"], ["a_dom", "dom"], ["a_acc", "acc"]]
+    .forEach(([p, k]) => c[p] = two(k));
+
+  for (let i = 1; i <= 27; i++) c["s" + i] = two("s" + i);
+
+  const lm = two("lm");
+  c.s17 = c.s17.map((t, j) => lm[j] === "-" ? t : (t === "-" ? `LogMeIn: ${lm[j]}` : `${t} / LogMeIn: ${lm[j]}`));
+
+  for (let i = 1; i <= 7; i++) c["b" + i] = old ? [x(V["b" + i + "_o"]), x(V["b" + i + "_n"])] : ["-", "New Asset"];
+
+  return {
+    date: dmy(V.date), atype: V.atype, purpose: V.purpose,
+    dur: V.dur ? "Till " + dmy(V.dur) : "",
+    cells: c, engineer: x(V.eng), callid: x(V.callid), name: x(V.uname)
+  };
+};
+
+/* Hide the old server-folder selection controls, if they exist */
+const pickBtn = $("#pickBtn");
+if (pickBtn) pickBtn.hidden = true;
+
+const savePath = $("#savePath");
+if (savePath) savePath.hidden = true;
+
+const serverHelp = "Please try again. If running locally, make sure the Python app is running.";
+
+$("#dlBtn").onclick = async () => {
+  const b = $("#dlBtn");
+  const oldText = b.innerHTML;
+
+  b.disabled = true;
+  b.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating PDF...';
+
   try {
-    const r = await fetch(API + "/api/pick", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dir: $("#savePath").value }) });
-    const j = await r.json();
-    if (j.ok) $("#savePath").value = j.path; else if (j.error) throw new Error(j.error);
+    const r = await fetch(API + "/api/generate-checklist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: payload() })
+    });
+
+    if (!r.ok) {
+      const errorText = await r.text();
+      let errorMessage = errorText || `Server error (HTTP ${r.status})`;
+
+      try {
+        const errorJson = JSON.parse(errorText);
+        errorMessage = errorJson.error || errorJson.message || errorMessage;
+      } catch (e) {}
+
+      throw new Error(errorMessage);
+    }
+
+    const contentType = (r.headers.get("content-type") || "").toLowerCase();
+
+    if (!contentType.includes("application/pdf")) {
+      const raw = await r.text();
+      let errorMessage = raw || "The server did not return a PDF file.";
+
+      try {
+        const errorJson = JSON.parse(raw);
+        errorMessage = errorJson.error || errorJson.message || errorMessage;
+      } catch (e) {}
+
+      throw new Error(errorMessage);
+    }
+
+    const blob = await r.blob();
+
+    if (!blob.size) {
+      throw new Error("The generated PDF is empty.");
+    }
+
+    const safeName = String(V.uname || "Employee")
+      .trim()
+      .replace(/[<>:"/\\|?*]+/g, "_")
+      .replace(/\s+/g, "_");
+
+    const filename = `${safeName}_handover_form.pdf`;
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    await ask({
+      type: "ok",
+      ic: "check-circle",
+      t: "PDF Downloaded",
+      hideCancel: 1,
+      p: `Your handover PDF has been downloaded successfully.<br><b>${esc(filename)}</b><br><br>Please check your Downloads folder.`
+    });
+
   } catch (e) {
-    await ask({ type: "err", ic: "folder-x", t: "Could not open the folder window", hideCancel: 1, p: `${esc(e.message)}<br><br>${serverHelp}` });
+    await ask({
+      type: "err",
+      ic: "x-circle",
+      t: "Could not download the PDF",
+      hideCancel: 1,
+      p: `${esc(e.message)}<br><br>${serverHelp}`
+    });
+
+  } finally {
+    b.disabled = false;
+    b.innerHTML = oldText;
   }
 };
-$("#dlBtn").onclick = async () => {
-  const b = $("#dlBtn"), old = b.innerHTML;
-  b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating PDF...';
-  try {
-    const r = await fetch(API + "/api/generate-checklist", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ dir: $("#savePath").value.trim(), data: payload() }) });
-    const raw = await r.text();
-    let j; try { j = JSON.parse(raw); } catch (e) { throw new Error(`The server did not reply properly (HTTP ${r.status}). ${raw.slice(0, 120) || "Empty reply."}`); }
-    if (!j.ok) throw new Error(j.error || "Unknown error");
-    await ask({ type: "ok", ic: "check-circle", t: "PDF saved", hideCancel: 1, p: `Your check list was saved here:<br><b>${esc(j.path)}</b>` });
-  } catch (e) {
-    await ask({ type: "err", ic: "x-circle", t: "Could not save the PDF", hideCancel: 1, p: `${esc(e.message)}<br><br>${serverHelp}` });
-  } finally { b.disabled = false; b.innerHTML = old; }
-};
 
-go(0); paint();
+go(0);
+paint();
 })();
