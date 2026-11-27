@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Check List Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<link href="Handover.css" rel="stylesheet">
+<link href="checklist.css" rel="stylesheet">
+</head>
+<body data-step="0">
+
+<div id="bg" aria-hidden="true"></div>
+
+<nav class="topbar navbar navbar-expand">
+  <div class="container-xl">
+    <a class="brand" href="index.html">
+      <img alt="ACG"
+           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzKe-ggiO4hf1qPgp7T1cP22jW0m1TDTvVUe7RQcxoZg&s=10"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="logo-fallback">ACG</span>
+      <span class="brand-name">ACG World</span>
+    </a>
+    <ul class="navbar-nav ms-auto align-items-center gap-2" id="navLinks"></ul>
+  </div>
+</nav>
+
+<main class="wrap hf">
+  <p id="greeting" class="greeting"></p>
+  <h1 class="hf-title">Create Check List</h1>
+  <p id="imp" class="imp" hidden></p>
+
+  <div class="stepper" id="stepper">
+    <div class="st-line"><i class="st-fill" id="stFill"></i></div>
+    <span class="st-ball" id="ball"></span>
+  </div>
+
+  <form id="hform" class="glass" novalidate>
+    <section class="panel" data-i="0"></section>
+    <section class="panel" data-i="1"></section>
+    <section class="panel" data-i="2"></section>
+    <section class="panel" data-i="3"></section>
+    <section class="panel" data-i="4"></section>
+
+    <section class="panel" id="done">
+      <div class="done-ic"><i class="bi bi-patch-check-fill"></i></div>
+      <h2>Check List completed</h2>
+      <p id="doneTxt" class="desc mx-auto"></p>
+      <div class="save-row">
+        <label class="fn" for="savePath">Save to folder</label>
+        <input id="savePath" class="form-control" style="max-width:420px" readonly placeholder="No folder chosen">
+        <button type="button" id="pickBtn" class="btn btn-ghost"><i class="bi bi-folder2-open"></i>Choose Folder</button>
+      </div>
+      <div class="save-row">
+        <button type="button" id="dlBtn" class="btn btn-acg btn-lg"><i class="bi bi-download"></i>Create and Save PDF</button>
+        <button type="button" id="editBtn" class="btn btn-ghost"><i class="bi bi-pencil"></i>Edit Details</button>
+        <button type="button" id="newBtn" class="btn btn-ghost danger"><i class="bi bi-plus-circle"></i>New Check List</button>
+      </div>
+    </section>
+  </form>
+</main>
+
+<!-- ABOUT ME -->
+<section class="wrap aboutme" id="about">
+  <div class="about-box">
+    <div class="about-photo">
+      <img alt="Izhar Momin" referrerpolicy="no-referrer"
+           src="https://media.licdn.com/dms/image/v2/D4D03AQFuzAvCCUbmfA/profile-displayphoto-crop_800_800/B4DaFITxdUI8AI-/0/1792214507209?e=1795651200&v=beta&t=mSv7TlSzwxyz6KKW79OH25AM6AANWEJi-S1nNjJ8vWs"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="photo-fallback">IM</span>
+    </div>
+    <div>
+      <span class="eyebrow">CREATED BY</span>
+      <h2 class="about-name">Izhar Momin</h2>
+      <p class="role">IT Support Engineer</p>
+      <h3>Your Feedback Matters</h3>
+      <p class="desc">I would really appreciate your valuable feedback and suggestions. Please let me know what you like about the tool and what can be improved or added in future versions.</p>
+      <ul class="contacts">
+        <li><i class="bi bi-telephone-fill"></i><a href="tel:9834011201">9834011201</a></li>
+        <li><i class="bi bi-envelope-fill"></i><a href="mailto:10001162@digitide.com">10001162@digitide.com</a></li>
+        <li><i class="bi bi-envelope-fill"></i><a href="mailto:Itsupport.acgi@acg-world.com">Itsupport.acgi@acg-world.com</a></li>
+      </ul>
+      <p class="thanks">Thank you for visiting and using the tool.<br>Regards, <strong>Izhar Momin</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- one popup used for every action -->
+<div class="modal fade" id="dlg" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <div class="dlg-ic" id="dlgIc"></div>
+        <h3 id="dlgT"></h3>
+        <p id="dlgP"></p>
+        <div id="dlgB"></div>
+        <div id="dlgErr" role="alert"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="dlgNo">Cancel</button>
+        <button type="button" class="btn btn-acg" id="dlgOk">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="checklist.js"></script>
+</body>
+</html>

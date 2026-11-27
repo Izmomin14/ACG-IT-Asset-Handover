@@ -1,0 +1,61 @@
+/* theme.css: background switch (dark <-> white with black icons) for index.html and Handover.html */
+
+/* the switch in the navbar */
+.theme-sw{position:relative;flex:0 0 auto;width:64px;height:32px;margin-left:.7rem;padding:0;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:var(--text);transition:background .3s,border-color .3s}
+.theme-sw .bi{position:absolute;top:7px;font-size:.95rem;pointer-events:none}
+.theme-sw .bi-moon-stars-fill{left:9px;color:#8FB0FF}
+.theme-sw .bi-sun-fill{right:9px;color:#FFC857}
+.theme-sw .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.theme-sw[aria-checked="true"] .knob{transform:translateX(32px)}
+.theme-sw:hover{border-color:var(--coral)}
+
+/* ===== white background, black floating icons ===== */
+body.light{--text:#14233A;--soft:#4A5568;--glass:rgba(20,35,58,.04);--edge:rgba(20,35,58,.16);background:#fff}
+body.light::before,body.light::after{display:none}
+.light #bg i,.light #bg i.red{color:#000;opacity:.12}                 /* raise .12 to .2 for darker icons */
+.light .topbar{background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(20,35,58,.12)}
+.light .btn-outline-acg{border-color:var(--red);color:var(--red)}
+.light .btn-outline-acg:hover,.light .btn-outline-acg:focus-visible{background:var(--red);color:#fff}
+.light .theme-sw{border-color:rgba(20,35,58,.3);background:rgba(20,35,58,.08)}
+.light .theme-sw .knob{background:#14233A}
+
+/* home page parts */
+.light .tp-list::before{background:rgba(20,35,58,.12)}
+.light .tp-ic{background:rgba(215,25,32,.1);color:var(--red)}
+.light .sum-box{background:rgba(20,35,58,.03)}
+.light .reveal-words{color:var(--text)!important}
+.light .shimmer{background:linear-gradient(90deg,#14233A,#E8222E,#3B6CFF,#14233A);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.light .contacts a,.light .thanks strong{color:var(--text)}
+.light .contacts .bi{color:#fff}
+
+/* form pages (Handover) */
+.light .form-control{background:#fff;border-color:rgba(20,35,58,.25);color:#14233A}
+.light .form-control:focus{background:#fff;color:#14233A}
+.light .form-control::placeholder{color:rgba(20,35,58,.4)}
+.light input[type=date]{color-scheme:light}
+.light .dd-btn{background:#fff;border-color:rgba(20,35,58,.25)}
+.light .dd.has .dd-btn{color:var(--text)}
+.light .dd-btn:hover,.light .dd.open .dd-btn{background:#fff}
+.light .dd-list{background:#fff;border-color:rgba(20,35,58,.2);box-shadow:0 20px 40px rgba(20,35,58,.18)}
+.light .dd-list li:hover{background:rgba(20,35,58,.07)}
+.light .rad span,.light .chip{background:#fff;border-color:rgba(20,35,58,.25);color:var(--text)}
+.light .rad input:checked+span,.light .chip.on{color:#fff}
+.light .hostbox{border-color:rgba(20,35,58,.25)}
+.light .btn-ghost{border-color:rgba(20,35,58,.3);color:var(--text)}
+.light .btn-ghost:hover,.light .btn-ghost:focus-visible{background:rgba(20,35,58,.08);color:var(--text)}
+.light .p-title .bi{color:#fff}
+.light .p-foot{border-color:rgba(20,35,58,.14)}
+.light .st-c{background:#fff;border-color:rgba(20,35,58,.3)}
+.light .st-node{color:var(--text)}
+.light .st-node.act .st-c,.light .st-node.done .st-c{color:#fff}
+.light .st-line{background:rgba(20,35,58,.14)}
+.light .st-ball{background:var(--red);box-shadow:0 0 0 6px rgba(232,34,46,.2),0 0 22px var(--coral)}
+.light .done-ic{color:#19B36B}
+
+/* popups and the login window stay dark so they stand out */
+.light .modal-content{--text:#F2F5FF;--soft:#B9C3E0}
+.light .modal-content .form-control{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#fff}
+.light .modal-content .btn-ghost{border-color:rgba(255,255,255,.3);color:#F2F5FF}
+.light .modal-content .btn-ghost:hover{background:rgba(255,255,255,.12)}

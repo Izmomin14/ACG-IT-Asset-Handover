@@ -1,0 +1,239 @@
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--angle:360deg}}
+
+:root{
+  --night:#070C24; --indigo:#13123F; --plum:#240F3A;
+  --red:#E8222E; --coral:#FF5A6A; --blue:#3B6CFF;
+  --text:#F2F5FF; --soft:#B9C3E0;
+  --glass:rgba(255,255,255,.05); --edge:rgba(255,255,255,.15);
+}
+html,body{min-height:100%}
+body{
+  margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);
+  background:linear-gradient(135deg,var(--night) 0%,var(--indigo) 55%,var(--plum) 100%) fixed;overflow-x:hidden;
+}
+body::before,body::after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(30px)}
+body::before{width:560px;height:560px;right:-160px;top:-160px;
+  background:radial-gradient(circle,rgba(232,34,46,.55),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+body::after{width:620px;height:620px;left:-200px;bottom:-220px;
+  background:radial-gradient(circle,rgba(59,108,255,.5),transparent 65%);animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,50px) scale(1.15)}}
+
+/* animated rotating ring (navbar, login card, summary box, photo) */
+.topbar::before,.modal-content::before,.sum-box::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--angle),#E8222E,#FF5A6A,#3B6CFF,#7A5CFF,#E8222E);
+  animation:spin 4s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+
+/* navbar */
+.topbar{
+  position:sticky;top:14px;z-index:20;margin:14px auto 0;width:min(1200px,calc(100% - 28px));
+  padding:.5rem 1rem;border-radius:999px;background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.35);
+}
+.topbar .container-xl{max-width:none;padding:0 .25rem}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--text)}
+.brand img{height:40px;width:auto;max-width:96px;object-fit:contain;background:#fff;border-radius:12px;padding:4px 10px}
+.logo-fallback{display:none;place-items:center;width:46px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--red),var(--coral));color:#fff;font-weight:800}
+.brand-name{font-weight:800;font-size:1.15rem;letter-spacing:.01em}
+.nav-link{font-weight:600;color:var(--text);padding:.5rem 1.1rem;border-radius:999px;transition:background .2s}
+.nav-link:hover,.nav-link:focus-visible{color:#fff;background:rgba(255,255,255,.14)}
+
+/* buttons */
+.btn-acg{background:linear-gradient(135deg,var(--red),var(--coral));border:0;color:#fff;font-weight:700;
+  border-radius:999px;padding:.55rem 1.4rem;box-shadow:0 8px 26px rgba(232,34,46,.45);transition:transform .2s,box-shadow .2s}
+.btn-acg:hover,.btn-acg:focus-visible{color:#fff;transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,34,46,.6)}
+.btn-lg.btn-acg{padding:.85rem 2rem}
+.btn-outline-acg{border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:600;border-radius:999px;padding:.5rem 1.3rem}
+.btn-outline-acg:hover,.btn-outline-acg:focus-visible{background:#fff;color:var(--night);border-color:#fff}
+
+/* layout */
+.wrap{position:relative;z-index:5;width:min(1200px,calc(100% - 28px));margin:0 auto;padding:0 1.5rem}
+.eyebrow{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.3em;color:var(--coral);margin-bottom:.9rem}
+.sec-title{font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:2.4rem}
+.desc{font-size:1.08rem;line-height:1.8;color:var(--soft);max-width:62ch}
+
+/* intro */
+.hero{padding-top:10vh;padding-bottom:6vh}
+.greeting{display:inline-block;margin:0 0 1.6rem;padding:.45rem 1.1rem;border-radius:999px;font-weight:700;
+  background:var(--glass);border:1px solid var(--edge);color:var(--text)}
+.intro h1{font-weight:800;font-size:clamp(2.2rem,5.6vw,4.1rem);line-height:1.08;max-width:15ch;margin-bottom:1.3rem}
+.lead-line{font-size:1.28rem;line-height:1.6;font-weight:600;max-width:56ch;margin-bottom:1rem}
+.intro .desc{margin-bottom:2rem}
+
+/* what this tool provides: left line + ACG nodes */
+.tools_provide{padding-top:6rem}
+.tp-list{position:relative}
+.tp-list::before,.tp-list::after{content:"";position:absolute;left:28px;top:0;width:3px;border-radius:3px}
+.tp-list::before{bottom:0;background:rgba(255,255,255,.12)}
+.tp-list::after{height:var(--fill,0px);background:linear-gradient(var(--red),var(--blue));
+  box-shadow:0 0 14px rgba(255,90,106,.7);transition:height .7s ease}
+.tp-item{position:relative;padding:0 0 1.7rem 92px}
+.tp-node{position:absolute;left:0;top:6px;z-index:2;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;font-size:.85rem;letter-spacing:.04em;color:#fff;
+  background:linear-gradient(135deg,var(--red),var(--coral));box-shadow:0 0 0 6px rgba(232,34,46,.18),0 8px 24px rgba(232,34,46,.5);
+  transform:scale(0);transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.tp-item.in .tp-node{transform:scale(1)}
+.tp-card{position:relative;padding:1.4rem 1.6rem 1.4rem 4.2rem;border-radius:22px;background:var(--glass);border:1px solid var(--edge);
+  opacity:0;transform:translateX(36px);transition:opacity .6s .15s,transform .6s .15s}
+.tp-item.in .tp-card{opacity:1;transform:none}
+.tp-ic{position:absolute;left:1.2rem;top:1.3rem;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.1rem;background:rgba(255,255,255,.1);color:#fff}
+.tp-card h3{font-size:1.2rem;font-weight:800;margin:0 0 .3rem}
+.tp-card p{margin:0;color:var(--soft);line-height:1.65}
+
+/* summary */
+.tool_sumary{padding-top:5rem}
+.sum-box{position:relative;padding:2.6rem;border-radius:28px;background:rgba(255,255,255,.04)}
+.sum-box h2{font-weight:800;font-size:clamp(1.6rem,3.6vw,2.4rem);margin-bottom:1.1rem}
+.sum-box h2 .bi{color:#FFC857;margin-right:.3rem}
+.shimmer{background:linear-gradient(90deg,#fff,#FF8A8F,#8FB0FF,#fff);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite}
+@keyframes shim{to{background-position:300% 0}}
+.sum-box p{font-size:1.1rem;line-height:1.8;color:var(--soft);max-width:70ch}
+.reveal-words{color:#fff!important;font-weight:600}
+.reveal-words span{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(5px);
+  transition:opacity .5s,transform .5s,filter .5s;transition-delay:calc(var(--i)*55ms)}
+.reveal-words.in span{opacity:1;transform:none;filter:none}
+
+/* about me */
+.aboutme{padding-top:5rem;padding-bottom:6rem}
+.about-box{display:grid;grid-template-columns:200px 1fr;gap:2.6rem;align-items:start;padding:2.4rem;
+  border-radius:28px;background:var(--glass);border:1px solid var(--edge)}
+.about-photo{position:relative;width:190px;height:190px;border-radius:50%;padding:5px;
+  background:conic-gradient(from var(--angle),#E8222E,#FF5A6A,#3B6CFF,#7A5CFF,#E8222E);animation:spin 4s linear infinite}
+.about-photo img,.photo-fallback{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1C2155}
+.photo-fallback{display:none;place-items:center;font-size:3rem;font-weight:800}
+.about-name{font-weight:800;font-size:2.2rem;margin:0}
+.role{color:var(--coral);font-weight:700;margin:.2rem 0 1.4rem}
+.about-box h3{font-size:1.25rem;font-weight:800}
+.contacts{list-style:none;padding:0;margin:1.4rem 0}
+.contacts li{display:flex;align-items:center;gap:.85rem;margin-bottom:.75rem}
+.contacts .bi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1rem;
+  background:linear-gradient(135deg,var(--red),var(--coral));box-shadow:0 6px 16px rgba(232,34,46,.4)}
+.contacts a{color:#fff;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.contacts a:hover{text-decoration:underline}
+.thanks{color:var(--soft);line-height:1.7;margin:0}
+.thanks strong{color:#fff}
+
+/* scroll fade */
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.fade-up.in{opacity:1;transform:none}
+
+/* login modal */
+.modal-backdrop{--bs-backdrop-bg:#050A1F;--bs-backdrop-opacity:.72;backdrop-filter:blur(6px)}
+.modal.fade .modal-dialog{transform:translateY(26px) scale(.95);transition:transform .35s cubic-bezier(.2,.9,.3,1.15)}
+.modal.show .modal-dialog{transform:none}
+.modal-dialog{max-width:420px}
+.modal-content{position:relative;background:linear-gradient(160deg,#1C2155,#0C1233);color:var(--text);border:0;border-radius:26px;
+  overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(232,34,46,.18)}
+.modal-content::before{z-index:5}
+.login-banner{position:relative;display:flex;align-items:center;gap:1rem;padding:1.5rem 1.8rem;overflow:hidden;
+  background:linear-gradient(120deg,#B3141A,var(--red) 50%,var(--coral))}
+.login-banner::after{content:"";position:absolute;top:0;bottom:0;width:90px;left:-120px;transform:skewX(-20deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-120px}100%{left:110%}}
+.login-banner img{height:46px;width:auto;max-width:100px;object-fit:contain;background:#fff;border-radius:12px;padding:5px 10px}
+.login-banner strong{display:block;font-size:1.3rem;font-weight:800;line-height:1.2;color:#fff}
+.login-banner small{color:rgba(255,255,255,.9);font-weight:600}
+.modal-header{border:0;padding:1.4rem 1.8rem .3rem}
+.modal-title{font-weight:800;font-size:1.5rem!important}
+.modal-body{padding:1rem 1.8rem}
+.modal-footer{border:0;padding:.4rem 1.8rem 1.8rem}
+.modal-footer .btn{width:100%;padding:.8rem;font-size:1.05rem}
+.btn-close{filter:invert(1) brightness(2)}
+.form-label{color:var(--soft);font-weight:600;font-size:.9rem}
+.form-control{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px;padding:.8rem 1rem}
+.form-control:focus{background:rgba(255,255,255,.12);color:#fff;border-color:var(--coral);box-shadow:0 0 0 .22rem rgba(255,90,106,.28)}
+#loginError{color:#FF8E9A!important}
+
+/* floating IT items */
+#bg{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#bg i{position:absolute;bottom:-80px;color:#fff;opacity:.1;animation:rise linear infinite}
+#bg i.red{color:var(--coral);opacity:.28}
+@keyframes rise{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(40px,-55vh,0) rotate(180deg)}
+  100%{transform:translate3d(-30px,-120vh,0) rotate(360deg)}
+}
+
+@media (max-width:767px){
+  .about-box{grid-template-columns:1fr;padding:1.6rem}
+  .tp-item{padding-left:76px}
+  .tp-list::before,.tp-list::after{left:21px}
+  .tp-node{width:44px;height:44px;font-size:.7rem}
+  .tp-card{padding:1.2rem 1.2rem 1.2rem 1.2rem}
+  .tp-ic{position:static;margin-bottom:.6rem}
+  .sum-box{padding:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .tp-node,.tp-card,.fade-up,.reveal-words span{opacity:1;transform:none;filter:none}
+  #bg i{bottom:auto;top:20%}
+}
+
+/* navbar anchors + intro action buttons */
+html{scroll-behavior:smooth}
+#intro,#offer,#about{scroll-margin-top:110px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.btn .bi{margin-right:.55rem}
+.btn-lg.btn-outline-acg{padding:.85rem 2rem;border-width:2px}
+@media (max-width:991px){.brand-name{display:none}.nav-link{padding:.5rem .7rem;font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+
+/* ===== navbar hover animation (added) ===== */
+.nav-link{position:relative;overflow:hidden;z-index:0;
+  transition:transform .25s ease,box-shadow .25s ease,color .25s ease}
+.nav-link::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;
+  background:linear-gradient(135deg,var(--red),var(--coral));
+  transform:scale(.4);opacity:0;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .25s ease}
+.nav-link:hover,.nav-link:focus-visible{color:#fff;background:transparent;
+  transform:translateY(-2px);box-shadow:0 8px 22px rgba(232,34,46,.45)}
+.nav-link:hover::before,.nav-link:focus-visible::before{transform:scale(1);opacity:1}
+.nav-link:active{transform:translateY(0) scale(.95)}
+.btn-outline-acg,.btn-acg{transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn-outline-acg:hover,.btn-outline-acg:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,255,255,.25)}
+.btn-outline-acg:active,.btn-acg:active{transform:translateY(0) scale(.95)}
+
+/* ===== six navbar items: keep them fitting (added) ===== */
+@media (max-width:1199px){.nav-link{padding:.5rem .75rem;font-size:.92rem}}
+@media (max-width:767px){
+  .topbar{border-radius:28px}
+  .topbar .container-xl{flex-wrap:wrap;gap:.5rem;justify-content:center}
+  .topbar .navbar-nav{flex-wrap:wrap;justify-content:center}
+}
+
+
+/* ===== Light home page: white background, black icons (added) ===== */
+body.light{
+  --text:#14233A; --soft:#4A5568;
+  --glass:rgba(20,35,58,.04); --edge:rgba(20,35,58,.14);
+  background:#fff;
+}
+body.light::before,body.light::after{display:none}              /* remove the coloured glow blobs */
+
+/* floating icons: black */
+.light #bg i,.light #bg i.red{color:#000;opacity:.12}           /* raise .12 to .2 for darker icons */
+
+/* navbar */
+.light .topbar{background:rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(20,35,58,.12)}
+.light .btn-outline-acg{border-color:var(--red);color:var(--red)}
+.light .btn-outline-acg:hover,.light .btn-outline-acg:focus-visible{background:var(--red);color:#fff;box-shadow:0 8px 22px rgba(215,25,32,.3)}
+
+/* text and boxes that were hard-coded white */
+.light .tp-list::before{background:rgba(20,35,58,.12)}
+.light .tp-ic{background:rgba(215,25,32,.1);color:var(--red)}
+.light .sum-box{background:rgba(20,35,58,.03)}
+.light .reveal-words{color:var(--text)!important}
+.light .shimmer{background:linear-gradient(90deg,#14233A,#E8222E,#3B6CFF,#14233A);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.light .contacts a,.light .thanks strong{color:var(--text)}
+
+/* login popup stays dark, so give it its old text colours back */
+.light .modal-content{--text:#F2F5FF;--soft:#B9C3E0}

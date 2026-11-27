@@ -1,0 +1,92 @@
+/* checklist.css: loads after style.css and Handover.css */
+
+/* five steps instead of three */
+.stepper{grid-template-columns:repeat(5,1fr)}
+.st-line{left:10%;width:80%}
+.st-ball{left:10%}
+.st-t strong{font-size:.85rem}
+body[data-step="3"]{--g1:rgba(43,214,123,.4);--g2:rgba(0,200,255,.45)}
+body[data-step="4"]{--g1:rgba(122,92,255,.55);--g2:rgba(232,34,46,.45)}
+.imp{margin:0 0 .5rem;color:var(--soft);font-weight:600}
+.imp b{color:#2BD67B}
+
+/* field numbers, so you can say which field to change */
+.no{display:inline-block;margin-right:.45rem;padding:.05rem .45rem;border-radius:6px;font-size:.7rem;font-weight:800;
+  letter-spacing:.04em;background:rgba(255,255,255,.14);color:var(--soft)}
+
+/* fields filled automatically are highlighted (and stay editable) */
+.auto .form-control,.auto .dd-btn,.auto .rad span{border-color:#2BD67B!important;box-shadow:0 0 0 3px rgba(43,214,123,.16)}
+.fld.auto>label::after{content:"auto";margin-left:.5rem;padding:.05rem .45rem;border-radius:6px;font-size:.65rem;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;background:rgba(43,214,123,.2);color:#2BD67B}
+.cell.bad .form-control,.cell.bad .dd-btn{border-color:#FF6B78!important;animation:shake .4s}
+
+/* Old | New tables */
+.tbl{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:.6rem .8rem;align-items:center;margin-top:1.4rem}
+.tbl.no-old{grid-template-columns:1.6fr 1fr}
+.tbl .th{padding-bottom:.4rem;border-bottom:1px solid var(--edge);font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tbl.no-old .th-old{display:none}
+.tbl .lab{font-weight:600;line-height:1.35}
+.tbl .sec{grid-column:1/-1;margin-top:1.1rem;padding:.5rem .9rem;border-radius:10px;font-weight:800;background:rgba(232,34,46,.16)}
+.tbl .cell{min-width:0}
+.tbl .form-control,.tbl .dd-btn{padding:.55rem .8rem;font-size:.95rem}
+.note{margin-top:1.2rem;padding:1rem 1.2rem;border-radius:14px;border:1px dashed var(--edge);color:var(--soft);font-weight:600}
+.note .bi{margin-right:.5rem;color:var(--coral)}
+
+/* background switch in the navbar */
+.theme-sw{position:relative;width:64px;height:32px;padding:0;border-radius:999px;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:var(--text);transition:background .3s,border-color .3s}
+.theme-sw .bi{position:absolute;top:7px;font-size:.95rem;pointer-events:none}
+.theme-sw .bi-moon-stars-fill{left:9px;color:#8FB0FF}
+.theme-sw .bi-sun-fill{right:9px;color:#FFC857}
+.theme-sw .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.theme-sw[aria-checked="true"] .knob{transform:translateX(32px)}
+.theme-sw:hover{border-color:var(--coral)}
+
+@media (max-width:991px){.tbl{grid-template-columns:1fr 1fr}.tbl .lab{grid-column:1/-1;margin-top:.7rem}.tbl .th{display:none}.tbl.no-old{grid-template-columns:1fr}}
+@media (max-width:767px){.st-t small{display:none}.st-t strong{font-size:.68rem}}
+
+/* ===== white background + black icons (switch in the navbar) ===== */
+body.light{--text:#14233A;--soft:#4A5568;--glass:rgba(20,35,58,.04);--edge:rgba(20,35,58,.16);background:#fff}
+body.light::before,body.light::after{display:none}
+.light #bg i,.light #bg i.red{color:#000;opacity:.12}
+.light .topbar{background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(20,35,58,.12)}
+.light .btn-outline-acg{border-color:var(--red);color:var(--red)}
+.light .btn-outline-acg:hover,.light .btn-outline-acg:focus-visible{background:var(--red);color:#fff}
+.light .theme-sw{border-color:rgba(20,35,58,.3);background:rgba(20,35,58,.08)}
+.light .theme-sw .knob{background:#14233A}
+.light .form-control{background:#fff;border-color:rgba(20,35,58,.25);color:#14233A}
+.light .form-control:focus{background:#fff;color:#14233A}
+.light .form-control::placeholder{color:rgba(20,35,58,.4)}
+.light input[type=date]{color-scheme:light}
+.light .dd-btn{background:#fff;border-color:rgba(20,35,58,.25)}
+.light .dd.has .dd-btn{color:var(--text)}
+.light .dd-btn:hover,.light .dd.open .dd-btn{background:#fff}
+.light .dd-list{background:#fff;border-color:rgba(20,35,58,.2);box-shadow:0 20px 40px rgba(20,35,58,.18)}
+.light .dd-list li:hover{background:rgba(20,35,58,.07)}
+.light .rad span,.light .chip{background:#fff;border-color:rgba(20,35,58,.25);color:var(--text)}
+.light .rad input:checked+span{color:#fff}
+.light .btn-ghost{border-color:rgba(20,35,58,.3);color:var(--text)}
+.light .btn-ghost:hover,.light .btn-ghost:focus-visible{background:rgba(20,35,58,.08);color:var(--text)}
+.light .p-title .bi{color:#fff}
+.light .p-foot{border-color:rgba(20,35,58,.14)}
+.light .st-c{background:#fff;border-color:rgba(20,35,58,.3)}
+.light .st-node{color:var(--text)}
+.light .st-node.act .st-c,.light .st-node.done .st-c{color:#fff}
+.light .st-line{background:rgba(20,35,58,.14)}
+.light .st-ball{background:var(--red);box-shadow:0 0 0 6px rgba(232,34,46,.2),0 0 22px var(--coral)}
+.light .no{background:rgba(20,35,58,.08)}
+.light .tbl .sec{background:rgba(232,34,46,.1)}
+.light .contacts a,.light .thanks strong{color:var(--text)}
+.light .contacts .bi{color:#fff}
+.light .done-ic{color:#19B36B}
+/* popups stay dark so they stand out */
+.light .modal-content{--text:#F2F5FF;--soft:#B9C3E0}
+.light #dlg .btn-ghost{border-color:rgba(255,255,255,.3)}
+.light #dlg .btn-ghost:hover{background:rgba(255,255,255,.12)}
+.light #dlg .form-control{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#fff}
+
+/* Make + Model pair and accessory chips inside the tables */
+.cell.pair{display:flex;flex-direction:column;gap:.4rem}
+.cell .chips{gap:.35rem}
+.cell .chip{padding:.4rem .75rem;font-size:.85rem}
