@@ -26,12 +26,12 @@ const LISTS = {
   desig: ["Engineer", "Manager", "Assistant Engineer", "Assistant Manager"],
   dept: ["Admin", "Sales", "CEO Office", "Assembly", "Technology Office", "SME", "SCM", "Finance", "Service", "Marketing", "Electronic", "Purchase"],
   company: ["ACG Inspection"],
-  device: ["Laptop", "Desktop"],
-  make: ["Dell", "HP", "Lenovo", "Acer", "Asus"],
-  model: ["Latitude 3420", "EliteBook 640", "Z4 G5", "Latitude 3450", "IPAD PRO13", "ProBook 4g1iR", "ProBook 4g1iR -32GB", "Probook 5g1ir", "Pro 14", "ProBook 4"],
+  device: ["Laptop", "Desktop","WorkStation"],
+  make: ["Dell", "HP", "Lenovo"],
+  model: ["Latitude 3420", "EliteBook 640", "Z4 G5", "Latitude 3450", "IPAD PRO13", "ProBook 4GLIR", "ProBook 4GLIRR -32GB", "Probook 5GLIR", "Pro 14", "ProBook 4"],
   proc: ["Core i5 10th Gen", "Core i5 11th Gen", "Core i5 12th Gen", "Core i5 13th Gen", "Core Ultra"],
   ram: ["8 GB", "16 GB", "32 GB"],
-  stor: ["250 GB SSD", "500 GB SSD", "1 TB SSD", "250 GB SSD + 1 TB HDD", "500 GB SSD + 1 TB HDD"],
+  stor: ["256 GB SSD", "512 GB SSD", "1 TB SSD", "256 GB SSD + 1 TB HDD", "512 GB SSD + 1 TB HDD"],
   yn: ["Yes", "No"],
   pb: ["HP", "Dell", "Portronics"],
   mb: ["Dell", "HP"],
@@ -52,7 +52,7 @@ const S = [
     { id: "desig", l: "Designation", k: "dd", L: "desig", req: 1 },
     { id: "dept", l: "Dept.", k: "dd", L: "dept", req: 1 },
     { id: "company", l: "Company Name", k: "dd", L: "company", req: 1 },
-    { id: "ad", l: "AD Username (auto: Employee Code, or firstname.lastname for Contract Associate)", k: "text" }
+    { id: "ad", l: "AD Username", k: "text" }
   ]},
   { t: "Device Details", ic: "laptop", f: [
     { id: "device", l: "Device", k: "dd", L: "device", req: 1 },
