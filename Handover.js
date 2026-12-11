@@ -331,24 +331,47 @@ const payload = () => ({
   wstart: dmy(V.wstart), wend: dmy(V.wend)
 });
 
-$("#pickBtn").onclick = async () => {
-  try {
-    const r = await fetch(API + "/api/pick", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ dir: $("#savePath").value }) });
-    const j = await r.json();
-    if (j.ok) $("#savePath").value = j.path;
-    else if (j.error) throw new Error(j.error);
-  } catch (e) {
-    await ask({ type: "err", ic: "folder-x", t: "Could not open the folder window", hideCancel: 1,
-      p: `${esc(e.message)}<br><br>Make sure the Python app is running (<b>python app.py</b> or start.bat), then try again.` });
-  }
-};
+$("#pickBtn").hidden = true;
+$("#savePath").closest(".fld, .form-group, .save-row")?.classList.add("d-none");
 
 $("#dlBtn").onclick = async () => {
-  if (!$("#savePath").value.trim()) {            // no default folder: you must choose where to save
-    await ask({ type: "warn", ic: "folder-x", t: "Choose a folder first", hideCancel: 1, p: "Press <b>Choose Folder</b> and pick where the PDF should be saved." });
-    return;
+  const b = $("#dlBtn"), old = b.innerHTML;
+  b.disabled = true;
+  b.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating PDF...';
+
+  try {
+    const r = await fetch(API + "/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: payload() })
+    });
+
+    if (!r.ok) {
+      let message = "PDF generation failed.";
+      try { const j = await r.json(); message = j.error || message; } catch (_) {}
+      throw new Error(message);
+    }
+
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Handover_${(V.name || "Form").replace(/[^a-z0-9_-]/gi, "_")}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    await ask({ type: "ok", ic: "check-circle", t: "PDF downloaded", hideCancel: 1,
+      p: "Your handover PDF has been downloaded." });
+  } catch (e) {
+    await ask({ type: "err", ic: "x-circle", t: "Could not download PDF", hideCancel: 1,
+      p: esc(e.message) });
+  } finally {
+    b.disabled = false;
+    b.innerHTML = old;
   }
+};
   const b = $("#dlBtn"), old = b.innerHTML;
   b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating PDF...';
   try {
