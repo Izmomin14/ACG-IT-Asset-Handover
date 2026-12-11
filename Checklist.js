@@ -410,7 +410,7 @@ $("#editBtn").onclick = () => { fin = false; go(4, -1); };
 $("#newBtn").onclick = clearAll;
 
 /* ---------- Save the PDF through the Python app (app.py) ---------- */
-const API = location.port === "5000" ? "" : "http://localhost:5000";
+const API = location.port === "5500" ? "http://localhost:5000" : "";
 const x = (v, y = "-") => Array.isArray(v) ? (v.join(", ") || y) : ((v && String(v).trim()) || y);
 const payload = () => {
   const old = hasOld(V), two = k => [old ? x(V[k + "_o"]) : "-", x(V[k + "_n"])];
@@ -429,20 +429,62 @@ const payload = () => {
 };
 const serverHelp = "Make sure the Python app is running (<b>python app.py</b> or start.bat), then try again.";
 
-$("#pickBtn").onclick = async () => {
+
+$("#pickBtn").hidden = true;
+$("#savePath").closest(".fld, .form-group, .save-row")?.classList.add("d-none");
+
+$("#dlBtn").onclick = async () => {
+  const b = $("#dlBtn"), old = b.innerHTML;
+  b.disabled = true;
+  b.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating PDF...';
+
   try {
-    const r = await fetch(API + "/api/pick", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dir: $("#savePath").value }) });
-    const j = await r.json();
-    if (j.ok) $("#savePath").value = j.path; else if (j.error) throw new Error(j.error);
+    const r = await fetch(API + "/api/generate-checklist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: payload() })
+    });
+
+    if (!r.ok) {
+      let message = "Checklist PDF generation failed.";
+      try {
+        const j = await r.json();
+        message = j.error || message;
+      } catch (_) {}
+      throw new Error(message);
+    }
+
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Checklist_${(V.uname || "Form").replace(/[^a-z0-9_-]/gi, "_")}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    await ask({
+      type: "ok",
+      ic: "check-circle",
+      t: "PDF downloaded",
+      hideCancel: 1,
+      p: "Your checklist PDF has been downloaded."
+    });
   } catch (e) {
-    await ask({ type: "err", ic: "folder-x", t: "Could not open the folder window", hideCancel: 1, p: `${esc(e.message)}<br><br>${serverHelp}` });
+    await ask({
+      type: "err",
+      ic: "x-circle",
+      t: "Could not download PDF",
+      hideCancel: 1,
+      p: `${esc(e.message)}<br><br>${serverHelp}`
+    });
+  } finally {
+    b.disabled = false;
+    b.innerHTML = old;
   }
 };
-$("#dlBtn").onclick = async () => {
-  if (!$("#savePath").value.trim()) {            // no default folder: you must choose where to save
-    await ask({ type: "warn", ic: "folder-x", t: "Choose a folder first", hideCancel: 1, p: "Press <b>Choose Folder</b> and pick where the PDF should be saved." });
-    return;
-  }
+
   const b = $("#dlBtn"), old = b.innerHTML;
   b.disabled = true; b.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating PDF...';
   try {
