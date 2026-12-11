@@ -2,7 +2,8 @@
 Run:  python app.py   (or double-click start.bat), then open http://localhost:5000
 """
 import os, re, subprocess, sys, threading, traceback, webbrowser
-from flask import Flask, request, jsonify, redirect
+from flask import Flask, request, jsonify, redirect, send_file
+from io import BytesIO
 from werkzeug.exceptions import HTTPException
 try:
     import pymupdf as fitz          # newer PyMuPDF
